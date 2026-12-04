@@ -79,6 +79,19 @@ td.bad{color:var(--er);font-weight:800}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:140px;background:#0b1f3a;color:#fff;padding:12px 20px;border-radius:99px;z-index:50;font:600 14px var(--fb);max-width:90%;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
 p.help{font-size:13px;color:var(--mu);margin:6px 0}
 h3{font-family:var(--fd)}
+.panel>.body{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:6px 16px 16px;box-shadow:var(--sh)}
+.panel{display:none}.panel.on{display:block}
+.tabs{position:sticky;top:76px;z-index:12;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0 12px;background:linear-gradient(var(--bg) 78%,rgba(238,243,247,0))}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px 10px;border-radius:14px;background:#fff;color:#33465c;border:1.5px solid var(--bd);box-shadow:none;line-height:1.15;text-align:center}
+.tabs button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#e8eef5;font:800 12px var(--fd);margin-bottom:3px}
+.tabs button small{font:700 9.5px var(--fb);letter-spacing:.12em;opacity:.65}
+.tabs button b{font:700 12.5px var(--fd)}
+.tabs button.on{background:linear-gradient(135deg,#0b1f3a,#0f4c5c);color:#fff;border-color:transparent}
+.tabs button.on i{background:#14b8a6;color:#fff}
+.tabs button.done:not(.on){border-color:#86efac;background:#f0fdf4}
+.tabs button.done:not(.on) i{background:#16a34a;color:#fff}
+.ptitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 2px 12px;font:800 18px/1.2 var(--fd);letter-spacing:-.01em}
+.pnav{display:flex;gap:10px;margin:18px 0 6px}.pnav button{flex:1}
 </style>
 </head>
 <body>
@@ -188,7 +201,7 @@ function rowsFor(cols,path,i,it){
 const COLS_DOC=[['doc','No. Doc'],['fecha','Fecha','','date'],['conc','Concepto'],['prov','Proveedor / Beneficiario'],['valor','Valor US$','decimal']];
 function fondoSection(key,title,den){
  const o=cur[key];
- return `<details class="sec" id="s-${key}"><summary><span>${title}</span><span id="st-${key}"></span></summary><div class="body">
+ return `<div class="panel" id="s-${key}"><div class="ptitle"><span>${title}</span><span id="st-${key}"></span></div><div class="body">
  <label><input type="checkbox" data-na="${key}" ${o.na?'checked':''} style="width:auto"> Esta tienda no maneja este fondo</label>
  <div id="b-${key}" class="${o.na?'hide':''}">
  <label>Fondo asignado</label><input inputmode="decimal" data-p="${key}.fondo" value="${esc(o.fondo)}">
@@ -196,13 +209,17 @@ function fondoSection(key,title,den){
  <div class="h3">Documentos válidos en caja</div>${listBlock(key+'.val',COLS_DOC,'Agregar documento válido')}
  <div class="h3">Documentos no autorizados en caja</div>${listBlock(key+'.noa',COLS_DOC,'Agregar documento no autorizado')}
  <label>Observación (va al Check List)</label><textarea rows="2" data-obs="${key}" placeholder="Se llena sola; escribe para cambiarla"></textarea>
- <div class="tot" id="t-${key}"></div></div></div></details>`;
+ <div class="tot" id="t-${key}"></div></div>${nav(key)}</div></div>`;
 }
+const TABS=[['dep','1','Caja Depósito'],['chica','2','Fondo Caja Chica'],['motos','3','Fondo de Motos']];
+let activeTab='dep';
+const tabsHTML=()=>'<div class="tabs">'+TABS.map(x=>`<button data-tab="${x[0]}"><i>${x[1]}</i><small>ARQUEO</small><b>${x[2]}</b></button>`).join('')+'</div>';
+const nav=k=>{const i=TABS.findIndex(x=>x[0]===k);return '<div class="pnav">'+(i>0?'<button class="sec2" data-go="-1">← Anterior</button>':'')+(i<TABS.length-1?'<button data-go="1">Siguiente →</button>':'')+'</div>'};
+function goTab(k,scroll=true){activeTab=k;document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='s-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));if(scroll){const tb=document.querySelector('.tabs');window.scrollTo({top:tb.getBoundingClientRect().top+window.scrollY-84,behavior:'smooth'})}}
 function renderForm(){
  const v=cur, tiendas=BASE.map(r=>r[1]).sort();
  const b=byTienda[v.tienda]||[];
- const open=[...document.querySelectorAll('details.sec[open]')].map(e=>e.id);
- $('#v-form').innerHTML=`
+  $('#v-form').innerHTML=`
  <div class="card">
   <div class="row"><div><label>Fecha</label><input type="date" data-p="fecha" value="${v.fecha}"></div>
   <div><label>Hora de inicio</label><div class="row"><input type="time" data-p="hora" value="${v.hora}"><button class="sec2 sm" data-now style="flex:0 0 auto">Ahora</button></div></div></div>
@@ -211,8 +228,10 @@ function renderForm(){
   <label>Responsable de caja</label><input data-p="resp" value="${esc(v.resp)}" placeholder="Nombre del cajero(a)">
   <div class="chips" id="chips">${v.tienda?`<span class="chip">${esc(b[2]??'')}</span><span class="chip">${esc(b[6]??'')}</span><span class="chip">${esc(b[7]??'')}</span><span class="chip">Caja sueltos $${b[3]??0}</span><span class="chip">Caja chica $${b[4]??0}</span><span class="chip">Motos $${b[5]??0}</span>`:''}</div>
   ${DB[id(v)]&&!v._new?'<div class="chips"><span class="chip pe">Visita ya guardada · estás editando</span></div>':''}
+ <div class="row" style="margin-top:12px">${DB[id(v)]&&!v._new?'<button class="dng sm" data-delvisit>Eliminar visita</button>':''}<button class="sec2 sm" data-nueva>Visita nueva (limpiar)</button></div>
  </div>
- <details class="sec" id="s-dep"><summary><span>1 · Arqueo caja depósito (ventanilla)</span><span id="st-dep"></span></summary><div class="body">
+ ${tabsHTML()}
+ <div class="panel" id="s-dep"><div class="ptitle"><span>Arqueo caja depósito (ventanilla)</span><span id="st-dep"></span></div><div class="body">
   ${denBlock('dep.b',DEN_B_DEP,'Billetes')}${denBlock('dep.m',DEN_M,'Monedas')}
   <div class="h3">Depósitos en banco</div>
   ${listBlock('dep.bancos',[['banco','Banco'],['cuenta','# Cuenta','numeric'],['cliente','Cliente'],['valor','Valor','decimal']],'Agregar depósito')}
@@ -226,16 +245,15 @@ function renderForm(){
   <label>Observación depósito transitorio (va al Check List)</label><textarea rows="2" data-obs="dep"></textarea>
   <label>Observación caja sueltos (va al Check List)</label><textarea rows="2" data-obs="jobs"></textarea>
   <label>Acciones correctivas</label><textarea rows="2" data-p="dep.acc">${esc(v.dep.acc)}</textarea>
-  <div class="tot" id="t-dep"></div></div></details>
- ${fondoSection('chica','2 · Arqueo fondo caja chica',DEN_B_CH)}
- ${fondoSection('motos','3 · Arqueo fondo de motos',DEN_B_MO)}
- <details class="sec" id="s-otros"><summary><span>4 · Otros controles del Check List</span></summary><div class="body">
+  <div class="h3">Otros controles del Check List</div>
   <div class="row"><div><label>Reverso de pagos (cantidad)</label><input inputmode="numeric" data-p="otros.rev" value="${esc(v.otros.rev)}"></div><div><label>Observación</label><input data-p="otros.revObs" value="${esc(v.otros.revObs)}" placeholder="OK"></div></div>
   <div class="row"><div><label>Dev. anticipo clientes</label><input inputmode="numeric" data-p="otros.ant" value="${esc(v.otros.ant)}"></div><div><label>Observación</label><input data-p="otros.antObs" value="${esc(v.otros.antObs)}" placeholder="OK"></div></div>
- </div></details>
- ${DB[id(v)]&&!v._new?'<button class="dng" data-delvisit style="width:100%">Eliminar esta visita</button>':''}
- <button class="sec2" data-nueva style="width:100%;margin-top:8px">Empezar visita nueva (limpiar)</button>`;
- open.forEach(i=>{const e=document.getElementById(i);if(e)e.open=true});
+
+  <div class="tot" id="t-dep"></div>${nav("dep")}</div></div>
+ ${fondoSection('chica','Arqueo fondo caja chica',DEN_B_CH)}
+ ${fondoSection('motos','Arqueo fondo de motos',DEN_B_MO)}
+`;
+ goTab(activeTab,false);
  refreshAll();
 }
 const id=v=>v.fecha+'|'+v.tienda;
@@ -255,6 +273,8 @@ function refreshAll(){
   $('#st-'+k).innerHTML=v[k].na?'<span class="chip">N/A</span>':chipDif(f.dif);
   setObs(k,eff(v[k].obs,obsAuto(f.dif)),v[k].obs);
  }
+ const dn=(k,f)=>{const b=document.querySelector(`.tabs [data-tab=${k}]`);if(b)b.classList.toggle('done',f)};
+ dn('datos',!!v.tienda);dn('dep',c.efectivo+c.bancos>0||n(v.dep.ing.trans)>0);dn('chica',v.chica.na||calc2('chica').tot>0);dn('motos',v.motos.na||calc2('motos').tot>0);
  const falta=estado(v);
  $('#barmini').innerHTML=v.tienda?(falta.length?'Falta: '+falta.join(', '):'✔ Los 3 arqueos completos'):'Elige coordinador y tienda';
  $('#chips').innerHTML=$('#chips').innerHTML;
@@ -278,6 +298,8 @@ F.addEventListener('input',e=>{
 });
 F.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.tab){goTab(t.dataset.tab);return}
+ if(t.dataset.go){const i=TABS.findIndex(x=>x[0]===activeTab)+ +t.dataset.go;goTab(TABS[Math.max(0,Math.min(TABS.length-1,i))][0]);return}
  if(t.dataset.now!==undefined){cur.hora=ahora();renderForm()}
  if(t.dataset.add){const p=t.dataset.add;const a=getp(cur,p);a.push(p.startsWith('dep.bancos')?{banco:'',cuenta:'',cliente:'',valor:''}:p.startsWith('dep.egr')?{conc:'',valor:''}:{doc:'',fecha:'',conc:'',prov:'',valor:''});renderForm()}
  if(t.dataset.del){const [p,i]=t.dataset.del.split('|');getp(cur,p).splice(+i,1);renderForm()}
