@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Arqueos de Caja 2026</title>
+<style>
+:root{--ac:#0f766e;--ac2:#115e59;--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--ok:#16a34a;--wa:#d97706;--er:#dc2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:140px}
+header{background:var(--ac);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20}
+header h1{margin:0;font-size:17px}header small{opacity:.85}
+main{padding:12px;max-width:760px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--tx)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:#e2e8f0;color:#334155;white-space:nowrap}
+.chip.ok{background:#dcfce7;color:#166534}.chip.wa{background:#fef3c7;color:#92400e}.chip.er{background:#fee2e2;color:#991b1b}.chip.pe{background:#e0e7ff;color:#3730a3}
+details.sec{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:12px}
+details.sec>summary{list-style:none;padding:14px 12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec .body{padding:0 12px 12px}
+.den{display:grid;grid-template-columns:70px 1fr 90px;gap:8px;align-items:center;margin:4px 0}
+.den b{font-size:14px}.den span{text-align:right;font-variant-numeric:tabular-nums;color:var(--mu)}
+.sub{display:flex;justify-content:space-between;padding:8px 0;font-weight:600;border-top:1px dashed var(--bd);margin-top:6px}
+.h3{font-size:12px;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px}
+.item{border:1px solid var(--bd);border-radius:10px;padding:8px;margin:6px 0;background:#f8fafc}
+.item .row{margin-bottom:6px}
+button{font:inherit;border:0;border-radius:10px;padding:11px 14px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer}
+button.sec2{background:#e2e8f0;color:#0f172a}button.dng{background:#fee2e2;color:#991b1b}button.sm{padding:6px 10px;font-size:13px}
+.tot{background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:10px;margin-top:10px}
+.tot div{display:flex;justify-content:space-between;padding:2px 0}
+.bar{position:fixed;left:0;right:0;bottom:56px;background:#fff;border-top:1px solid var(--bd);padding:8px 12px;z-index:15;display:flex;gap:8px;align-items:center}
+.bar .mini{flex:1;font-size:12px;color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;height:56px;background:#fff;border-top:1px solid var(--bd);display:flex;z-index:16}
+nav button{flex:1;background:none;color:var(--mu);border-radius:0;font-size:12px;padding:6px}
+nav button.on{color:var(--ac);border-top:3px solid var(--ac)}
+.hide{display:none!important}
+.tw{overflow:auto;border:1px solid var(--bd);border-radius:10px;background:#fff;max-height:65vh}
+table{border-collapse:collapse;font-size:12px;white-space:nowrap}
+th,td{border:1px solid var(--bd);padding:5px 8px;text-align:left}
+th{background:#0f766e;color:#fff;position:sticky;top:0;z-index:2}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#f0fdfa;cursor:pointer}
+td.bad{color:var(--er);font-weight:700}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:130px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;z-index:50;font-size:14px;max-width:90%}
+p.help{font-size:12.5px;color:var(--mu);margin:4px 0}
+</style>
+</head>
+<body>
+<header><h1>Arqueos de Caja 2026</h1><small id="hsub">Captura en el teléfono → Check List 2026</small></header>
+<main>
+<section id="v-form"></section>
+<section id="v-list" class="hide"></section>
+<section id="v-set" class="hide"></section>
+</main>
+<div class="bar" id="bar"><div class="mini" id="barmini"></div><button id="btnSave">Guardar visita</button></div>
+<nav>
+ <button data-v="form" class="on">📝<br>Visita</button>
+ <button data-v="list">📋<br>Check List 2026</button>
+ <button data-v="set">⚙️<br>Ajustes</button>
+</nav>
+<script>
+/* ===== Catálogo BASE (hoja BASE del Excel): UG, TIENDA, REGIONAL, CAJA SUELTOS, CAJA CHICA, FONDO MOTOS, TAMAÑO, SERVICIO, COORDINADOR ===== */
+const BASE=[[600, "MX JIPIJAPA-COMERCIAL", "PORTOVIEJO", 30, 100, 1500, "MEDIANA", "VENTANILLA", "ARTEAGA_VILLIGUA_FRANKLIN_GABRIEL"], [230, "MX MANTA CENTRO-COMERCIAL CAJA 1", "PORTOVIEJO", 30, 100, 2500, "GRANDE", "BLINDADO", "ARTEAGA_VILLIGUA_FRANKLIN_GABRIEL"], [230, "MX MANTA CENTRO-COMERCIAL CAJA 2", "PORTOVIEJO", null, null, null, "GRANDE", "BLINDADO", "ARTEAGA_VILLIGUA_FRANKLIN_GABRIEL"], [1596, "MX MANTA CUBA-COMERCIAL", "PORTOVIEJO", 30, 100, 1500, "MEDIANA", "BLINDADO", "ARTEAGA_VILLIGUA_FRANKLIN_GABRIEL"], [546, "MX PUERTO LOPEZ-COMERCIAL", "PORTOVIEJO", 30, 100, 1000, "MEDIANA", "VENTANILLA", "ARTEAGA_VILLIGUA_FRANKLIN_GABRIEL"], [4108, "MX XP MONTECRISTI -COMERCIAL", "PORTOVIEJO", 30, 100, 600, "PEQUEÑA", "VENTANILLA", "ARTEAGA_VILLIGUA_FRANKLIN_GABRIEL"], [4324, "MX XP PAJAN-COMERCIAL", "PORTOVIEJO", 30, 100, 1600, "PEQUEÑA", "VENTANILLA", "ARTEAGA_VILLIGUA_FRANKLIN_GABRIEL"], [3290, "MP CALIFORNIA MIN - COM", "GUAYAQUIL", 30, 100, 3000, "PEQUEÑA", "BLINDADO", "DUEÑAS_VERA_FABIAN_WILFRIDO"], [1414, "MX GUAYAQUIL LA FLORIDA-COMERCIAL", "GUAYAQUIL", 30, 100, 1000, "MEDIANA", "CASH TODAY", "DUEÑAS_VERA_FABIAN_WILFRIDO"], [250, "MX GUAYAQUIL PARQUE CALIFORNIA-COMERCIAL CAJA 1", "GUAYAQUIL", 30, 100, 2500, "GRANDE", "BLINDADO", "DUEÑAS_VERA_FABIAN_WILFRIDO"], [250, "MX GUAYAQUIL PARQUE CALIFORNIA-COMERCIAL CAJA 2", "GUAYAQUIL", 30, null, null, "GRANDE", "BLINDADO", "DUEÑAS_VERA_FABIAN_WILFRIDO"], [1578, "MX SAMBORONDON-COMERCIAL", "GUAYAQUIL", 30, 100, 1500, "PEQUEÑA", "CASH TODAY", "DUEÑAS_VERA_FABIAN_WILFRIDO"], [4381, "MX XP SALITRE-COMERCIAL", "GUAYAQUIL", 30, 100, 1000, "PEQUEÑA", "VENTANILLA", "DUEÑAS_VERA_FABIAN_WILFRIDO"], [6731, "MX ISLA MALL DEL SOL - COMERCIAL", "GUAYAQUIL", 30, 50, 600, "PEQUEÑA", "VENTANILLA", "DUEÑAS_VERA_FABIAN_WILFRIDO"], [2428, "MP DURAN-COMERCIAL", "GUAYAQUIL", 30, 100, 2000, "MEDIANA", "VENTANILLA", "GALARZA_GUDIÑO_ALBANO_JACINTO"], [3467, "MX DURAN SHOPPING-COMERCIAL", "GUAYAQUIL", 30, 100, 1000, "MEDIANA", "VENTANILLA", "GALARZA_GUDIÑO_ALBANO_JACINTO"], [819, "MX DURAN-COMERCIAL", "GUAYAQUIL", 30, 100, 1000, "MEDIANA", "CASH TODAY", "GALARZA_GUDIÑO_ALBANO_JACINTO"], [246, "MX GUAYAQUIL 9 DE OCTUBRE-COMERCIAL CAJA 1", "GUAYAQUIL", 30, 100, 1000, "GRANDE", "CASH TODAY", "GALARZA_GUDIÑO_ALBANO_JACINTO"], [246, "MX GUAYAQUIL 9 DE OCTUBRE-COMERCIAL CAJA 2", "GUAYAQUIL", 30, null, null, "GRANDE", "CASH TODAY", "GALARZA_GUDIÑO_ALBANO_JACINTO"], [1907, "MX GUAYAQUIL GUASMO-COMERCIAL", "GUAYAQUIL", 30, 100, 1000, "PEQUEÑA", "CASH TODAY", "GALARZA_GUDIÑO_ALBANO_JACINTO"], [588, "MX GUAYAQUIL LA ALBORADA-COMERCIAL", "GUAYAQUIL", 30, 100, 1000, "MEDIANA", "BLINDADO", "GALARZA_GUDIÑO_ALBANO_JACINTO"], [823, "MX GUAYAQUIL PORTETE-COMERCIAL", "GUAYAQUIL", 30, 100, 700, "MEDIANA", "CASH TODAY", "GALARZA_GUDIÑO_ALBANO_JACINTO"], [2249, "MX OUTLET GUAYAQUIL-COMERCIAL", "GUAYAQUIL", 30, 100, 1600, "PEQUEÑA", "BLINDADO", "GALARZA_GUDIÑO_ALBANO_JACINTO"], [1019, "MX CALCETA-COMERCIAL", "PORTOVIEJO", 30, 100, 1000, "MEDIANA", "VENTANILLA", "GILCES_PEÑA_ROBINSON_JAVIER"], [242, "MX CHONE-COMERCIAL", "PORTOVIEJO", 30, 100, 2500, "GRANDE", "CASH TODAY", "GILCES_PEÑA_ROBINSON_JAVIER"], [234, "MX PORTOVIEJO CHILE-COMERCIAL CAJA 1", "PORTOVIEJO", 30, 100, 2500, "GRANDE", "CASH TODAY", "GILCES_PEÑA_ROBINSON_JAVIER"], [234, "MX PORTOVIEJO CHILE-COMERCIAL CAJA 2", "PORTOVIEJO", 30, 0, 0, "GRANDE", "CASH TODAY", "GILCES_PEÑA_ROBINSON_JAVIER"], [6871, "MX PORTOVIEJO II - COMERCIAL", "PORTOVIEJO", 30, 100, 1000, "PEQUEÑA", "VENTANILLA", "GILCES_PEÑA_ROBINSON_JAVIER"], [238, "MX SAN VICENTE-COMERCIAL", "PORTOVIEJO", 30, 100, 2000, "MEDIANA", "VENTANILLA", "GILCES_PEÑA_ROBINSON_JAVIER"], [4473, "MX XP PORTOVIEJO-COMERCIAL", "PORTOVIEJO", 30, 100, 1500, "PEQUEÑA", "VENTANILLA", "GILCES_PEÑA_ROBINSON_JAVIER"], [4418, "MX XP ROCAFUERTE-COMERCIAL", "PORTOVIEJO", 30, 100, 3000, "PEQUEÑA", "VENTANILLA", "GILCES_PEÑA_ROBINSON_JAVIER"], [4411, "MX XP SANTA ANA-COMERCIAL", "PORTOVIEJO", 30, 100, 1000, "PEQUEÑA", "VENTANILLA", "GILCES_PEÑA_ROBINSON_JAVIER"], [4482, "MX XP TOSAGUA - COMERCIAL", "PORTOVIEJO", 30, 50, 2600, "PEQUEÑA", "VENTANILLA", "GILCES_PEÑA_ROBINSON_JAVIER"], [6878, "MP PORTOVIEJO - COMERCIAL", "PORTOVIEJO", 30, 100, 2500, "PEQUEÑA", "VENTANILLA", "GILCES_PEÑA_ROBINSON_JAVIER"], [3297, "MP ATACAMES MIN - COM", "SANTO_DOMINGO", 30, 100, 3000, "MEDIANA", "VENTANILLA", "MEJIA_PUERTA_MANUEL_ALEJANDRO"], [6833, "MP ESMERALDAS I - COMERCIAL", "SANTO_DOMINGO", 30, 100, 3000, "PEQUEÑA", "VENTANILLA", "MEJIA_PUERTA_MANUEL_ALEJANDRO"], [2365, "MP QUININDE-COMERCIAL", "SANTO_DOMINGO", 30, 100, 4000, "MEDIANA", "VENTANILLA", "MEJIA_PUERTA_MANUEL_ALEJANDRO"], [595, "MX ATACAMES-COMERCIAL", "SANTO_DOMINGO", 30, 100, 2000, "MEDIANA", "BLINDADO", "MEJIA_PUERTA_MANUEL_ALEJANDRO"], [428, "MX ESMERALDAS-COMERCIAL", "SANTO_DOMINGO", 30, 100, 4000, "GRANDE", "BLINDADO", "MEJIA_PUERTA_MANUEL_ALEJANDRO"], [220, "MX QUININDE-COMERCIAL", "SANTO_DOMINGO", 30, 100, 1200, "GRANDE", "VENTANILLA", "MEJIA_PUERTA_MANUEL_ALEJANDRO"], [4094, "MX XP GOLONDRINAS-COMERCIAL", "SANTO_DOMINGO", 30, 200, 3000, "PEQUEÑA", "CASH TODAY", "MEJIA_PUERTA_MANUEL_ALEJANDRO"], [1975, "MP LA CONCORDIA-COMERCIAL", "SANTO_DOMINGO", 30, 100, 3000, "PEQUEÑA", "VENTANILLA", "MEJIA_PUERTA_MANUEL_ALEJANDRO"], [561, "MX LA CONCORDIA-COMERCIAL", "SANTO_DOMINGO", 30, 100, 1200, "MEDIANA", "BLINDADO", "MEJIA_PUERTA_MANUEL_ALEJANDRO"], [3443, "MP EL CARMEN-COMERCIAL", "SANTO_DOMINGO", 30, 100, 3500, "PEQUEÑA", "VENTANILLA", "MEZA_SORIA_CRISTIAN_HOMERO"], [1973, "MP SANTO DOMINGO 29 DE MAYO-COMERCIAL", "SANTO_DOMINGO", 30, 100, 5000, "PEQUEÑA", "VENTANILLA", "MEZA_SORIA_CRISTIAN_HOMERO"], [3438, "MP SANTO DOMINGO CENTRO-COMERCIAL", "SANTO_DOMINGO", 30, 100, 3500, "PEQUEÑA", "VENTANILLA", "MEZA_SORIA_CRISTIAN_HOMERO"], [434, "MX EL CARMEN-COMERCIAL", "SANTO_DOMINGO", 30, 100, 2500, "MEDIANA", "BLINDADO", "MEZA_SORIA_CRISTIAN_HOMERO"], [939, "MX PATRICIA PILAR-COMERCIAL", "SANTO_DOMINGO", 30, 100, 1000, "MEDIANA", "VENTANILLA", "MEZA_SORIA_CRISTIAN_HOMERO"], [244, "MX PEDERNALES-COMERCIAL", "SANTO_DOMINGO", 30, 100, 3000, "GRANDE", "BLINDADO", "MEZA_SORIA_CRISTIAN_HOMERO"], [222, "MX SANTO DOMINGO 29 DE MAYO-COMERCIAL", "SANTO_DOMINGO", 30, 150, 2800, "GRANDE", "BLINDADO", "MEZA_SORIA_CRISTIAN_HOMERO"], [6328, "MX XP FLAVIO ALFARO - COMERCIAL", "SANTO_DOMINGO", 30, 50, 1800, "PEQUEÑA", "VENTANILLA", "MEZA_SORIA_CRISTIAN_HOMERO"], [4425, "MX XP LOS BANCOS-COMERCIAL", "SANTO_DOMINGO", 30, 100, 800, "PEQUEÑA", "VENTANILLA", "MEZA_SORIA_CRISTIAN_HOMERO"], [4129, "MX XP PUERTO QUITO-COMERCIAL", "SANTO_DOMINGO", 30, 100, 1700, "PEQUEÑA", "VENTANILLA", "MEZA_SORIA_CRISTIAN_HOMERO"], [6605, "MX BOMBOLI SHOPPING - COMERCIAL", "SANTO_DOMINGO", 30, 50, 1500, "PEQIENA", "VENTANILLA", "MEZA_SORIA_CRISTIAN_HOMERO"], [4432, "MX XP STO DOMINGO AV QUITO-COMERCIAL", "SANTO_DOMINGO", 30, 100, 2000, "PEQUEÑA", "VENTANILLA", "MEZA_SORIA_CRISTIAN_HOMERO"], [2045, "MP QUEVEDO-COMERCIAL", "QUEVEDO", 30, 100, 1500, "PEQUEÑA", "VENTANILLA", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [1887, "MX BALZAR-COMERCIAL", "QUEVEDO", 30, 100, 2500, "MEDIANA", "CASH TODAY", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [226, "MX BUENA FE-COMERCIAL", "QUEVEDO", 30, 100, 1500, "MEDIANA", "CASH TODAY", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [556, "MX EL EMPALME-COMERCIAL", "QUEVEDO", 30, 100, 3000, "GRANDE", "CASH TODAY", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [210, "MX LA MANA-COMERCIAL", "QUEVEDO", 30, 100, 1800, "MEDIANA", "VENTANILLA", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [1056, "MX MEGA QUEVEDO-COMERCIAL", "QUEVEDO", 60, 100, 3000, "GRANDE", "BLINDADO", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [214, "MX QUEVEDO 7 DE OCTUBRE-COMERCIAL", "QUEVEDO", 30, 100, 3000, "GRANDE", "BLINDADO", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [578, "MX VENTANAS-COMERCIAL", "QUEVEDO", 30, 100, 1000, "MEDIANA", "CASH TODAY", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [631, "MX VINCES-COMERCIAL", "QUEVEDO", 30, 100, 2500, "MEDIANA", "VENTANILLA", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [4439, "MX XP MOCACHE -COMERCIAL", "QUEVEDO", 30, 100, 900, "PEQUEÑA", "VENTANILLA", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [4331, "MX XP QUINSALOMA-COMERCIAL", "QUEVEDO", 30, 100, 1500, "PEQUEÑA", "VENTANILLA", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [6819, "MX POWERCELL QUEVEDO - COMERCIAL", "QUEVEDO", 30, 100, 0, "PEQUEÑA", "VENTANILLA", "RAMIREZ_CASTRO_ROBERTO_CARLOS"], [266, "MX DAULE -COMERCIAL", "GUAYAQUIL", 30, 100, 2500, "GRANDE", "CASH TODAY", "REYES_DEL_PEZO_CHRISTIAN_DAGOBERTO"], [1012, "MX LIBERTAD-COMERCIAL CAJA 1", "PORTOVIEJO", 30, 100, 3000, "GRANDE", "CASH TODAY", "REYES_DEL_PEZO_CHRISTIAN_DAGOBERTO"], [1012, "MX LIBERTAD-COMERCIAL CAJA 2", "PORTOVIEJO", 30, 0, 0, "GRANDE", "CASH TODAY", "REYES_DEL_PEZO_CHRISTIAN_DAGOBERTO"], [6583, "MX  LIBERTAD IV - COMERCIAL", "PORTOVIEJO", 30, 50, 800, "PEQUEÑA", "VENTANILLA", "REYES_DEL_PEZO_CHRISTIAN_DAGOBERTO"], [1590, "MX PEDRO CARBO-COMERCIAL", "GUAYAQUIL", 30, 100, 2500, "MEDIANA", "CASH TODAY", "REYES_DEL_PEZO_CHRISTIAN_DAGOBERTO"], [262, "MX PLAYAS-COMERCIAL", "GUAYAQUIL", 30, 100, 1000, "GRANDE", "CASH TODAY", "REYES_DEL_PEZO_CHRISTIAN_DAGOBERTO"], [4122, "MX XP SANTA LUCIA-COMERCIAL", "GUAYAQUIL", 30, 100, 2500, "MEDIANA", "CASH TODAY", "REYES_DEL_PEZO_CHRISTIAN_DAGOBERTO"], [6012, "MX XP VALDIVIA - COMERCIAL", "PORTOVIEJO", 30, 50, 800, "PEQUEÑA", "VENTANILLA", "REYES_DEL_PEZO_CHRISTIAN_DAGOBERTO"], [172, "MX OTAVALO-COMERCIAL", "QUITO", 30, 100, 800, "PEQUEÑA", "VENTANILLA", "SANGACHA_PABLO"], [4079, "MP XP PUYO-COMERCIAL", "QUITO", 0, 0, 0, "PEQUEÑA", "VENTANILLA", "SANGACHA_PABLO"], [6382, "MX XP SHUSHUFINDI - COMERCIAL", "QUITO", 30, 50, 800, "PEQUEÑA", "VENTANILLA", "SANGACHA_PABLO"], [4101, "MX XP COCA-COMERCIAL", "QUITO", 30, 100, 800, "PEQUEÑA", "VENTANILLA", "SANGACHA_PABLO"], [6295, "MP XP TENA 1 - COMERCIAL", "QUITO", 0, 0, 0, "MEDIANA", "VENTANILLA", "SANGACHA_PABLO"], [534, "MX TENA-COMERCIAL", "QUITO", 30, 100, 1000, "MEDIANA", "VENTANILLA", "SANGACHA_PABLO"], [518, "MX LATACUNGA-COMERCIAL", "QUITO", 30, 100, 800, "MEDIANA", "VENTANILLA", "SANGACHA_PABLO"], [168, "MX AMBATO CEVALLOS-COMERCIAL", "QUITO", 30, 100, 1000, "MEDIANA", "BLINDADO", "SANGACHA_PABLO"], [6636, "MX AMBATO II- COMERCIAL", "QUITO", 30, 100, 600, "MEDIANA", "BLINDADO", "SANGACHA_PABLO"], [687, "MX GUARANDA-COMERCIAL", "QUITO", 30, 100, 600, "PEQUEÑA", "VENTANILLA", "SANGACHA_PABLO"], [943, "MX PELILEO-COMERCIAL", "QUITO", 30, 100, 700, "PEQUEÑA", "VENTANILLA", "SANGACHA_PABLO"], [2254, "MX PILLARO-COMERCIAL", "QUITO", 30, 100, 600, "PEQUEÑA", "VENTANILLA", "SANGACHA_PABLO"], [182, "MX RIOBAMBA-COMERCIAL", "QUITO", 30, 100, 400, "PEQUEÑA", "VENTANILLA", "SANGACHA_PABLO"], [4390, "MX XP SALCEDO-COMERCIAL", "QUITO", 30, 100, 500, "PEQUEÑA", "VENTANILLA", "SANGACHA_PABLO"], [170, "MX IBARRA-COMERCIAL", "QUITO", 30, 100, 1000, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [176, "MX QUITO LA PRENSA-COMERCIAL", "QUITO", 30, 150, 600, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [920, "MX QUITO TUMBACO-COMERCIAL", "QUITO", 30, 100, 1000, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [5864, "MX XP SANGOLQUI - COMERCIAL", "QUITO", 30, 50, 300, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6847, "MX CAYAMBE II - COMERCIAL", "QUITO", 30, 100, 700, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [270, "MX PUYO-COMERCIAL", "QUITO", 30, 100, 1200, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6885, "MP SAN LUIS - COMERCIAL", "QUITO", 30, 50, 500, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6840, "MX SAN LUIS TOWN CENTER - COMERCIAL", "QUITO", 30, 50, 500, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6898, "POWERCELL OFELIA - COMERCIAL", "QUITO", 30, 50, 0, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6898, "MX XP OFELIA - COMERCIAL", "QUITO", 30, 50, 500, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6939, "MX VISTA VALLE - COMERCIAL", "QUITO", 30, 50, 500, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6919, "MX XP CHILLOGALLO - COMERCIAL", "QUITO", 30, 50, 500, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6919, "POWERCELL CHILLOGALLO - COMERCIAL", "QUITO", 30, 50, 0, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6418, "MX QUICENTRO SUR - COMERCIAL", "QUITO", 30, 50, 400, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [2628, "MX MACHACHI-COMERCIAL", "QUITO", 30, 100, 1000, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [180, "MX QUITO EL RECREO-COMERCIAL", "QUITO", 30, 100, 1800, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6144, "MX PORTAL SHOPPING - COMERCIAL", "QUITO", 30, 50, 1000, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6650, "POWERCELL QUICENTRO SUR -COMERCIAL", "QUITO", 0, 0, 0, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [6643, "MX GUAMANI 1- COMERCIAL", "QUITO", 30, 100, 600, "PEQUEÑA", "VENTANILLA", "PEÑA_BARRAGAN_ALEX_PAUL"], [3863, "MP XP NARANJITO-COMERCIAL", "QUEVEDO", 0, 0, 0, "PEQUEÑA", "VENTANILLA", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [2452, "MP MILAGRO -COMERCIAL", "QUEVEDO", 30, 100, 2000, "PEQUEÑA", "VENTANILLA", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [208, "MX BABAHOYO-COMERCIAL", "QUEVEDO", 30, 100, 2500, "GRANDE", "BLINDADO", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [513, "MX BUCAY-COMERCIAL", "QUEVEDO", 30, 100, 2500, "GRANDE", "VENTANILLA", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [551, "MX EL TRIUNFO-COMERCIAL", "QUEVEDO", 30, 100, 2300, "MEDIANA", "CASH TODAY", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [6320, "MX MILAGRO 3 - COMERCIAL", "QUEVEDO", 30, 50, 1500, "PEQUEÑA", "VENTANILLA", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [766, "MX MILAGRO II-COMERCIAL", "QUEVEDO", 30, 100, 3000, "MEDIANA", "VENTANILLA", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [212, "MX MILAGRO-COMERCIAL CAJA 1", "QUEVEDO", 30, 100, 3000, "GRANDE", "CASH TODAY", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [212, "MX MILAGRO-COMERCIAL CAJA 2", "QUEVEDO", 0, 0, 0, "GRANDE", "CASH TODAY", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [650, "MX NARANJITO-COMERCIAL", "QUEVEDO", 30, 100, 1500, "MEDIANA", "CASH TODAY", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [4115, "MX XP TRONCAL-COMERCIAL", "QUEVEDO", 30, 100, 1000, "PEQUEÑA", "VENTANILLA", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [6629, "MX BABAHOYO III-COMERCIAL", "QUEVEDO", 30, 50, 1000, "PEQUEÑA", "VENTANILLA", "SANCHEZ_ARREAGA_ELHY_CHRISTIAN"], [186, "MX AZOGUES-COMERCIAL", "CUENCA.", 30, 100, 600, "PEQUEÑA", "VENTANILLA", "VACACELA_GIA_CRISTIAN_SALVADOR"], [985, "MX CATAMAYO-COMERCIAL", "CUENCA.", 30, 50, 500, "PEQUEÑA", "VENTANILLA", "VACACELA_GIA_CRISTIAN_SALVADOR"], [190, "MX CUENCA EL ARENAL-COMERCIAL", "CUENCA.", 30, 100, 500, "PEQUEÑA", "VENTANILLA", "VACACELA_GIA_CRISTIAN_SALVADOR"], [200, "MX CUENCA GRAN COLOMBIA-COMERCIAL", "CUENCA.", 30, 100, 800, "PEQUEÑA", "BLINDADO", "VACACELA_GIA_CRISTIAN_SALVADOR"], [196, "MX CUENCA MARIANO CUEVA-COMERCIAL", "CUENCA.", 30, 100, 500, "MEDIANA", "BLINDADO", "VACACELA_GIA_CRISTIAN_SALVADOR"], [6574, "MX CUENCA MALL EL ALTO - COMERCIAL", "CUENCA.", 30, 100, 0, "PEQUEÑA", "VENTANILLA", "VACACELA_GIA_CRISTIAN_SALVADOR"], [202, "MX LOJA 18 DE NOVIEMBRE-COMERCIAL", "CUENCA.", 30, 100, 700, "MEDIANA", "BLINDADO", "VACACELA_GIA_CRISTIAN_SALVADOR"], [204, "MX LOJA SUCRE-COMERCIAL", "CUENCA.", 30, 100, 700, "MEDIANA", "BLINDADO", "VACACELA_GIA_CRISTIAN_SALVADOR"], [1585, "MX SANTA ISABEL-COMERCIAL", "CUENCA.", 30, 100, 800, "PEQUEÑA", "VENTANILLA", "VACACELA_GIA_CRISTIAN_SALVADOR"], [4465, "MX XP CAÑAR-COMERCIAL", "CUENCA.", 30, 100, 500, "PEQUEÑA", "VENTANILLA", "VACACELA_GIA_CRISTIAN_SALVADOR"], [583, "MX ZAMORA-COMERCIAL", "CUENCA.", 30, 100, 1000, "PEQUEÑA", "VENTANILLA", "VACACELA_GIA_CRISTIAN_SALVADOR"], [816, "CARTERA TC Y NEGOCIA", "CAT", 0, 0, 0, "no", "VENTANILLA", "VELEZ_FANACIO_LOURDES"], [274, "MIN MATRIZ-COMERCIAL", "CAT", 0, 0, 0, "no", "VENTANILLA", "VELEZ_FANACIO_LOURDES"], [2409, "MOT POW TRICIMOTOS - COM", "CAT", 0, 0, 0, "no", "VENTANILLA", "VELEZ_FANACIO_LOURDES"], [3268, "MP CONTACT CENTER - COMERCIAL", "CAT", 0, 0, 3500, "PEQUEÑA", "VENTANILLA", "VELEZ_FANACIO_LOURDES"], [1601, "MX ECOMMERCE-COMERCIAL", "CAT", 0, 0, 0, "PEQUEÑA", "VENTANILLA", "VELEZ_FANACIO_LOURDES"], [6863, "MX CONTACT CENTER - COMERCIAL", "CAT", 0, 0, 0, "PEQUEÑA", "VENTANILLA", "VELEZ_FANACIO_LOURDES"], [1489, "ST CUENCA - MAY COMERCIAL", "CAT", 0, 0, 0, "no", "VENTANILLA", "VELEZ_FANACIO_LOURDES"], [6406, "MP XP NARANJAL - COMERCIAL", "CUENCA.", 0, 0, 0, "MEDIANA", "VENTANILLA", "YACCHIREMA_CORDOVA_ANIBAL_PATRICIO"], [615, "MX EL GUABO-COMERCIAL", "CUENCA.", 30, 100, 500, "PEQUEÑA", "VENTANILLA", "YACCHIREMA_CORDOVA_ANIBAL_PATRICIO"], [254, "MX MACHALA PAEZ-COMERCIAL", "CUENCA.", 30, 100, 1000, "MEDIANA", "BLINDADO", "YACCHIREMA_CORDOVA_ANIBAL_PATRICIO"], [256, "MX MACHALA ROCAFUERTE-COMERCIAL", "CUENCA.", 30, 100, 1000, "GRANDE", "BLINDADO", "YACCHIREMA_CORDOVA_ANIBAL_PATRICIO"], [454, "MX NARANJAL-COMERCIAL", "CUENCA.", 30, 100, 3000, "MEDIANA", "VENTANILLA", "YACCHIREMA_CORDOVA_ANIBAL_PATRICIO"], [258, "MX PASAJE JUAN MONTALVO-COMERCIAL", "CUENCA.", 30, 100, 1000, "PEQUEÑA", "VENTANILLA", "YACCHIREMA_CORDOVA_ANIBAL_PATRICIO"], [527, "MX PIÑAS-COMERCIAL", "CUENCA.", 30, 100, 500, "PEQUEÑA", "VENTANILLA", "YACCHIREMA_CORDOVA_ANIBAL_PATRICIO"], [463, "MX SANTA ROSA-COMERCIAL", "CUENCA.", 30, 100, 1000, "PEQUEÑA", "CASH TODAY", "YACCHIREMA_CORDOVA_ANIBAL_PATRICIO"], [4158, "MX XP ARENILLAS-COMERCIAL", "CUENCA.", 30, 100, 600, "PEQUEÑA", "VENTANILLA", "YACCHIREMA_CORDOVA_ANIBAL_PATRICIO"]];
+const COORDS=[...new Set(BASE.map(r=>r[8]))].filter(Boolean).sort();
+const byTienda=Object.fromEntries(BASE.map(r=>[r[1],r]));
+const DEN_B_DEP=[100,50,20,10,5,2,1], DEN_B_CH=[100,50,20,10,5,1], DEN_B_MO=[100,50,20,10,5,2,1], DEN_M=[100,50,25,10,5,1]; /* monedas en centavos: 100=$1 */
+const HEAD=['FECHA','COORDINADOR','TIENDA','REGIONAL','TAMAÑO','SERVICIO','CAJA SUELTOS','VALOR REVISADO','DIFERENCIA','OBSERVACION','DEPOSITO TRANSITORIO','OBSERVACION','FONDO MOTOS','VALOR REVISADO','DIFERENCIA','DETALLE','FONDO CAJA CHICA','VALOR REVISADO','DIFERENCIA','OBSERVACION','REVERSO PAGOS','OBSERVACION','DEV. ANCIPO CLIENTES','OBSERVACION'];
+const LS='arqueos2026', LSC='arqueos2026cfg';
+const $=s=>document.querySelector(s);
+const n=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isFinite(x)?x:0};
+const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const fm=x=>r2(x).toFixed(2);
+const fmc=x=>fm(x).replace('.',',');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ahora=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const dmy=iso=>iso?iso.split('-').reverse().join('/'):'';
+let DB=JSON.parse(localStorage.getItem(LS)||'{}');          // id -> visita
+let CFG=Object.assign({dec:'coma',url:'',token:'',lastCoord:''},JSON.parse(localStorage.getItem(LSC)||'{}'));
+const save=()=>localStorage.setItem(LS,JSON.stringify(DB));
+const saveCfg=()=>localStorage.setItem(LSC,JSON.stringify(CFG));
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+
+/* ===== Modelo ===== */
+const blankDen=(a)=>Object.fromEntries(a.map(d=>[d,'']));
+function blank(){
+ return {fecha:hoy(),coord:CFG.lastCoord||'',tienda:'',resp:'',hora:'',todas:false,
+  dep:{b:blankDen(DEN_B_DEP),m:blankDen(DEN_M),bancos:[],ing:{saldo:'30',fact:'',trans:'',entr:'',rec:'',otros:''},egr:[],obs:null,acc:'',jobs:null},
+  chica:{na:false,fondo:'100',b:blankDen(DEN_B_CH),m:blankDen(DEN_M),val:[],noa:[],obs:null,nota:''},
+  motos:{na:false,fondo:'',b:blankDen(DEN_B_MO),m:blankDen(DEN_M),val:[],noa:[],obs:null,nota:''},
+  otros:{rev:'0',revObs:'',ant:'0',antObs:''},
+  exported:false,synced:false};
+}
+let cur=blank();
+const sumDen=(d,sc=1)=>r2(Object.keys(d).reduce((s,k)=>s+n(k)*sc*n(d[k]),0));
+const sumL=(a,k='valor')=>r2(a.reduce((s,x)=>s+n(x[k]),0));
+function calc(v){
+ const base=byTienda[v.tienda]||[];
+ const dep=v.dep, efB=sumDen(dep.b), efM=sumDen(dep.m,.01), efectivo=r2(efB+efM), bancos=sumL(dep.bancos);
+ const ingresos=r2(['saldo','fact','trans','entr','rec','otros'].reduce((s,k)=>s+n(dep.ing[k]),0));
+ const egresos=sumL(dep.egr);
+ const depDif=r2(efectivo+bancos-ingresos);
+ const fondo=(s)=>{const f=v[s].fondo; return f===''?0:n(f)};
+ const fond=(s)=>{const o=v[s];const ef=r2(sumDen(o.b)+sumDen(o.m,.01));const va=sumL(o.val),no=sumL(o.noa);const tot=r2(ef+va+no);return {ef,va,no,tot,dif:r2(tot-fondo(s)),na:o.na}};
+ return {base,efB,efM,efectivo,bancos,ingresos,egresos,depDif,chica:fond('chica'),motos:fond('motos'),
+   cajaSueltosBase:n(base[3]),saldo:n(dep.ing.saldo),trans:n(dep.ing.trans)};
+}
+function obsAuto(dif){ if(Math.abs(dif)<0.005) return 'OK'; return dif>0?('OK SOBRANTE DE '+fmc(dif)):('FALTANTE DE '+fmc(-dif)); }
+const eff=(manual,auto)=>manual!==null&&manual!==undefined&&manual!==''?manual:auto;
+
+/* ===== Fila del CHECK LIST 2026 (A..X) ===== */
+function filaCL(v){
+ const c=calc(v), b=c.base;
+ const G=c.cajaSueltosBase, H=c.saldo;
+ const M=n(b[5]), Q=n(b[4]);
+ const N=v.motos.na?0:c.motos.tot, R=v.chica.na?0:c.chica.tot;
+ const J=eff(v.dep.jobs,obsAuto(r2(H-G)*-1*-1 && r2(G-H)*-1)) ;
+ return [dmy(v.fecha),v.coord,v.tienda,b[2]??' ',b[6]??' ',b[7]??' ',G,H,r2(G-H),
+  eff(v.dep.jobs,obsAuto(r2(H-G))),
+  c.trans,eff(v.dep.obs,obsAuto(c.depDif)),
+  M,N,r2(M-N),v.motos.na?'OK':eff(v.motos.obs,obsAuto(c.motos.dif)),
+  Q,R,r2(Q-R),v.chica.na?'OK':eff(v.chica.obs,obsAuto(c.chica.dif)),
+  n(v.otros.rev),v.otros.revObs||'OK',n(v.otros.ant),v.otros.antObs||'OK'];
+}
+function estado(v){ // qué arqueos faltan
+ const c=calc(v),f=[];
+ if(!v.tienda) f.push('tienda');
+ if(c.efectivo===0&&c.bancos===0&&!v.dep.ing.trans) f.push('Depósito');
+ if(!v.chica.na&&c.chica.tot===0) f.push('Caja chica');
+ if(!v.motos.na&&c.motos.tot===0) f.push('Motos');
+ return f;
+}
+const chipDif=(dif)=>Math.abs(dif)<0.005?'<span class="chip ok">OK</span>':dif>0?`<span class="chip wa">SOBRANTE ${fm(dif)}</span>`:`<span class="chip er">FALTANTE ${fm(-dif)}</span>`;
+
+/* ===== Formulario ===== */
+const getp=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+function setp(o,p,val){const ks=p.split('.');const l=ks.pop();const t=ks.reduce((a,k)=>a[k],o);t[l]=val}
+function denBlock(path,den,title){
+ const d=getp(cur,path);
+ return `<div class="h3">${title}</div>`+den.map(x=>`<div class="den"><b>${path.endsWith('.m')?(x>=100?'$ 1':x+' ¢'):'$ '+x}</b><input inputmode="numeric" data-p="${path}.${x}" value="${esc(d[x])}" placeholder="0"><span data-sub="${path}.${x}">0.00</span></div>`).join('');
+}
+function listBlock(path,cols,addLabel,titles){
+ const a=getp(cur,path);
+ return a.map((it,i)=>`<div class="item">${rowsFor(cols,path,i,it)}<button class="dng sm" data-del="${path}|${i}">Quitar</button></div>`).join('')+`<button class="sec2 sm" data-add="${path}">+ ${addLabel}</button>`;
+}
+function rowsFor(cols,path,i,it){
+ // cols: [[key,placeholder,inputmode,type]] agrupadas de 2 en 2
+ let h='';for(let k=0;k<cols.length;k+=2){h+='<div class="row">'+cols.slice(k,k+2).map(c=>`<div><input ${c[3]?`type="${c[3]}"`:''} ${c[2]?`inputmode="${c[2]}"`:''} placeholder="${c[1]}" data-p="${path}.${i}.${c[0]}" value="${esc(it[c[0]])}"></div>`).join('')+'</div>'}
+ return h;
+}
+const COLS_DOC=[['doc','No. Doc'],['fecha','Fecha','','date'],['conc','Concepto'],['prov','Proveedor / Beneficiario'],['valor','Valor US$','decimal']];
+function fondoSection(key,title,den){
+ const o=cur[key];
+ return `<details class="sec" id="s-${key}"><summary><span>${title}</span><span id="st-${key}"></span></summary><div class="body">
+ <label><input type="checkbox" data-na="${key}" ${o.na?'checked':''} style="width:auto"> Esta tienda no maneja este fondo</label>
+ <div id="b-${key}" class="${o.na?'hide':''}">
+ <label>Fondo asignado</label><input inputmode="decimal" data-p="${key}.fondo" value="${esc(o.fondo)}">
+ ${denBlock(key+'.b',den,'Billetes')}${denBlock(key+'.m',DEN_M,'Monedas')}
+ <div class="h3">Documentos válidos en caja</div>${listBlock(key+'.val',COLS_DOC,'Agregar documento válido')}
+ <div class="h3">Documentos no autorizados en caja</div>${listBlock(key+'.noa',COLS_DOC,'Agregar documento no autorizado')}
+ <label>Observación (va al Check List)</label><textarea rows="2" data-obs="${key}" placeholder="Se llena sola; escribe para cambiarla"></textarea>
+ <div class="tot" id="t-${key}"></div></div></div></details>`;
+}
+function renderForm(){
+ const v=cur, tiendas=BASE.filter(r=>v.todas||!v.coord||r[8]===v.coord).map(r=>r[1]).sort();
+ const b=byTienda[v.tienda]||[];
+ const open=[...document.querySelectorAll('details.sec[open]')].map(e=>e.id);
+ $('#v-form').innerHTML=`
+ <div class="card">
+  <div class="row"><div><label>Fecha</label><input type="date" data-p="fecha" value="${v.fecha}"></div>
+  <div><label>Hora de inicio</label><div class="row"><input type="time" data-p="hora" value="${v.hora}"><button class="sec2 sm" data-now style="flex:0 0 auto">Ahora</button></div></div></div>
+  <label>Coordinador</label><select data-p="coord"><option value="">— elegir —</option>${COORDS.map(c=>`<option ${c===v.coord?'selected':''}>${esc(c)}</option>`).join('')}</select>
+  <label>Tienda</label><select data-p="tienda"><option value="">— elegir —</option>${tiendas.map(t=>`<option ${t===v.tienda?'selected':''}>${esc(t)}</option>`).join('')}</select>
+  <label><input type="checkbox" data-p="todas" ${v.todas?'checked':''} style="width:auto"> Ver tiendas de todos los coordinadores</label>
+  <label>Responsable de caja</label><input data-p="resp" value="${esc(v.resp)}" placeholder="Nombre del cajero(a)">
+  <div class="chips" id="chips">${v.tienda?`<span class="chip">${esc(b[2]??'')}</span><span class="chip">${esc(b[6]??'')}</span><span class="chip">${esc(b[7]??'')}</span><span class="chip">Caja sueltos $${b[3]??0}</span><span class="chip">Caja chica $${b[4]??0}</span><span class="chip">Motos $${b[5]??0}</span>`:''}</div>
+  ${DB[id(v)]&&!v._new?'<div class="chips"><span class="chip pe">Visita ya guardada · estás editando</span></div>':''}
+ </div>
+ <details class="sec" id="s-dep"><summary><span>1 · Arqueo caja depósito (ventanilla)</span><span id="st-dep"></span></summary><div class="body">
+  ${denBlock('dep.b',DEN_B_DEP,'Billetes')}${denBlock('dep.m',DEN_M,'Monedas')}
+  <div class="h3">Depósitos en banco</div>
+  ${listBlock('dep.bancos',[['banco','Banco'],['cuenta','# Cuenta','numeric'],['cliente','Cliente'],['valor','Valor','decimal']],'Agregar depósito')}
+  <div class="h3">Documentos de ingreso</div>
+  <label>Saldo inicial de caja <small>(→ Caja sueltos "valor revisado")</small></label><input inputmode="decimal" data-p="dep.ing.saldo" value="${esc(v.dep.ing.saldo)}">
+  <label>Depósito transitorio <small>(→ Check List)</small></label><input inputmode="decimal" data-p="dep.ing.trans" value="${esc(v.dep.ing.trans)}">
+  <div class="row"><div><label>Facturas (contado)</label><input inputmode="decimal" data-p="dep.ing.fact" value="${esc(v.dep.ing.fact)}"></div><div><label>Entradas (crédito/anticipo)</label><input inputmode="decimal" data-p="dep.ing.entr" value="${esc(v.dep.ing.entr)}"></div></div>
+  <div class="row"><div><label>Recibos manuales de cobro</label><input inputmode="decimal" data-p="dep.ing.rec" value="${esc(v.dep.ing.rec)}"></div><div><label>Otros</label><input inputmode="decimal" data-p="dep.ing.otros" value="${esc(v.dep.ing.otros)}"></div></div>
+  <div class="h3">Documentos de egreso</div>
+  ${listBlock('dep.egr',[['conc','Concepto'],['valor','Valor','decimal']],'Agregar egreso')}
+  <label>Observación depósito transitorio (va al Check List)</label><textarea rows="2" data-obs="dep"></textarea>
+  <label>Observación caja sueltos (va al Check List)</label><textarea rows="2" data-obs="jobs"></textarea>
+  <label>Acciones correctivas</label><textarea rows="2" data-p="dep.acc">${esc(v.dep.acc)}</textarea>
+  <div class="tot" id="t-dep"></div></div></details>
+ ${fondoSection('chica','2 · Arqueo fondo caja chica',DEN_B_CH)}
+ ${fondoSection('motos','3 · Arqueo fondo de motos',DEN_B_MO)}
+ <details class="sec" id="s-otros"><summary><span>4 · Otros controles del Check List</span></summary><div class="body">
+  <div class="row"><div><label>Reverso de pagos (cantidad)</label><input inputmode="numeric" data-p="otros.rev" value="${esc(v.otros.rev)}"></div><div><label>Observación</label><input data-p="otros.revObs" value="${esc(v.otros.revObs)}" placeholder="OK"></div></div>
+  <div class="row"><div><label>Dev. anticipo clientes</label><input inputmode="numeric" data-p="otros.ant" value="${esc(v.otros.ant)}"></div><div><label>Observación</label><input data-p="otros.antObs" value="${esc(v.otros.antObs)}" placeholder="OK"></div></div>
+ </div></details>
+ ${DB[id(v)]&&!v._new?'<button class="dng" data-delvisit style="width:100%">Eliminar esta visita</button>':''}
+ <button class="sec2" data-nueva style="width:100%;margin-top:8px">Empezar visita nueva (limpiar)</button>`;
+ open.forEach(i=>{const e=document.getElementById(i);if(e)e.open=true});
+ refreshAll();
+}
+const id=v=>v.fecha+'|'+v.tienda;
+
+function refreshAll(){
+ const v=cur,c=calc(v);
+ // subtotales por denominación
+ document.querySelectorAll('[data-sub]').forEach(e=>{const p=e.dataset.sub;const k=p.split('.').pop();const val=getp(v,p.slice(0,p.lastIndexOf('.')))[k];e.textContent=fm(n(k)*(p.includes('.m.')?.01:1)*n(val))});
+ // depósito
+ $('#t-dep').innerHTML=`<div><span>Efectivo (billetes + monedas)</span><b>${fm(c.efectivo)}</b></div><div><span>Depósitos en banco</span><b>${fm(c.bancos)}</b></div><div><span>Total contado</span><b>${fm(c.efectivo+c.bancos)}</b></div><div><span>Subtotal ingresos</span><b>${fm(c.ingresos)}</b></div><div><span>Subtotal egresos</span><b>${fm(c.egresos)}</b></div><div><span>Diferencia efectivo − depósito</span><b>${chipDif(c.depDif)}</b></div>`;
+ $('#st-dep').innerHTML=chipDif(c.depDif);
+ setObs('dep',eff(v.dep.obs,obsAuto(c.depDif)),v.dep.obs);
+ setObs('jobs',eff(v.dep.jobs,obsAuto(r2(c.saldo-c.cajaSueltosBase))),v.dep.jobs);
+ for(const k of ['chica','motos']){
+  const f=calc2(k);$('#b-'+k).classList.toggle('hide',v[k].na);
+  $('#t-'+k).innerHTML=`<div><span>Total efectivo</span><b>${fm(f.ef)}</b></div><div><span>Documentos válidos</span><b>${fm(f.va)}</b></div><div><span>No autorizados</span><b>${fm(f.no)}</b></div><div><span>Total arqueo</span><b>${fm(f.tot)}</b></div><div><span>Faltante</span><b>${fm(Math.max(0,n(v[k].fondo)-f.tot))}</b></div><div><span>Sobrante</span><b>${fm(Math.max(0,f.tot-n(v[k].fondo)))}</b></div>`;
+  $('#st-'+k).innerHTML=v[k].na?'<span class="chip">N/A</span>':chipDif(f.dif);
+  setObs(k,eff(v[k].obs,obsAuto(f.dif)),v[k].obs);
+ }
+ const falta=estado(v);
+ $('#barmini').innerHTML=v.tienda?(falta.length?'Falta: '+falta.join(', '):'✔ Los 3 arqueos completos'):'Elige coordinador y tienda';
+ $('#chips').innerHTML=$('#chips').innerHTML;
+}
+function calc2(k){const o=cur[k];const ef=r2(sumDen(o.b)+sumDen(o.m,.01));const va=sumL(o.val),no=sumL(o.noa);const tot=r2(ef+va+no);return {ef,va,no,tot,dif:r2(tot-n(o.fondo))}}
+function setObs(k,txt,manual){const e=document.querySelector(`[data-obs="${k}"]`);if(e&&document.activeElement!==e){e.value=txt}}
+
+/* ===== Eventos del formulario ===== */
+const F=$('#v-form');
+F.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.obs){const k=t.dataset.obs;const val=t.value.trim()===''?null:t.value;if(k==='dep')cur.dep.obs=val;else if(k==='jobs')cur.dep.jobs=val;else cur[k].obs=val;refreshAll();return}
+ if(t.dataset.na){cur[t.dataset.na].na=t.checked;refreshAll();return}
+ if(!t.dataset.p)return;
+ setp(cur,t.dataset.p,t.type==='checkbox'?t.checked:t.value);
+ if(t.dataset.p==='coord'){CFG.lastCoord=t.value;saveCfg();cur.tienda='';renderForm();return}
+ if(t.dataset.p==='todas'){renderForm();return}
+ if(t.dataset.p==='tienda'){aplicarTienda();return}
+ if(t.dataset.p==='fecha'){cargarSiExiste()}
+ refreshAll();
+});
+F.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.now!==undefined){cur.hora=ahora();renderForm()}
+ if(t.dataset.add){const p=t.dataset.add;const a=getp(cur,p);a.push(p.startsWith('dep.bancos')?{banco:'',cuenta:'',cliente:'',valor:''}:p.startsWith('dep.egr')?{conc:'',valor:''}:{doc:'',fecha:'',conc:'',prov:'',valor:''});renderForm()}
+ if(t.dataset.del){const [p,i]=t.dataset.del.split('|');getp(cur,p).splice(+i,1);renderForm()}
+ if(t.dataset.nueva!==undefined){if(confirm('¿Limpiar el formulario? Lo no guardado se pierde.')){cur=blank();renderForm();window.scrollTo(0,0)}}
+ if(t.dataset.delvisit!==undefined){if(confirm('¿Eliminar esta visita del Check List?')){delete DB[id(cur)];save();cur=blank();renderForm();toast('Visita eliminada')}}
+});
+function aplicarTienda(){
+ const b=byTienda[cur.tienda];
+ if(b){
+  cur.dep.ing.saldo=String(b[3]??0);
+  cur.chica.fondo=b[4]==null?'':String(b[4]);cur.chica.na=b[4]==null;
+  cur.motos.fondo=b[5]==null?'':String(b[5]);cur.motos.na=b[5]==null;
+  if(!cur.coord)cur.coord=b[8];
+ }
+ cargarSiExiste();renderForm();
+}
+function cargarSiExiste(){const x=DB[id(cur)];if(x&&cur.tienda){const keep={hora:cur.hora};cur=JSON.parse(JSON.stringify(x));renderForm();toast('Se cargó la visita guardada de esa fecha')}}
+
+/* ===== Guardar ===== */
+$('#btnSave').onclick=async()=>{
+ if(!cur.tienda||!cur.coord){toast('Falta coordinador y tienda');return}
+ const f=estado(cur);
+ if(f.length&&!confirm('Faltan arqueos: '+f.join(', ')+'.\n¿Guardar igual?'))return;
+ cur.updated=Date.now();cur.synced=false;delete cur._new;
+ DB[id(cur)]=JSON.parse(JSON.stringify(cur));save();
+ toast('Guardado en el Check List 2026');
+ if(CFG.url) await sync([id(cur)]);
+ renderForm();renderList();
+};
+
+/* ===== Check List 2026 ===== */
+let filtro={coord:'',q:'',todas:false};
+const visitas=()=>Object.values(DB).sort((a,b)=>a.fecha.localeCompare(b.fecha)||(a.updated||0)-(b.updated||0));
+function fmtCell(x,i){return typeof x==='number'?fm(x):esc(x)}
+function renderList(){
+ let vs=visitas().filter(v=>(!filtro.coord||v.coord===filtro.coord)&&(!filtro.q||v.tienda.toLowerCase().includes(filtro.q.toLowerCase())));
+ const pend=vs.filter(v=>!v.exported);
+ const rows=vs.map(v=>({v,r:filaCL(v)}));
+ $('#v-list').innerHTML=`
+ <div class="card"><div class="row"><select id="fc"><option value="">Todos los coordinadores</option>${COORDS.map(c=>`<option ${c===filtro.coord?'selected':''}>${esc(c)}</option>`).join('')}</select><input id="fq" placeholder="Buscar tienda" value="${esc(filtro.q)}"></div>
+ <div class="chips"><span class="chip">${vs.length} visitas</span><span class="chip pe">${pend.length} sin pasar al Excel</span>${CFG.url?`<span class="chip">${vs.filter(v=>!v.synced).length} sin sincronizar</span>`:''}</div>
+ <p class="help">Esta tabla se llena sola con lo que guardas en cada visita. Toca una fila para abrirla y corregirla.</p>
+ <div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="sm" id="bCopy">Copiar pendientes para Excel</button><button class="sm sec2" id="bXlsx">Descargar .xlsx</button><button class="sm sec2" id="bMark">Marcar como pasadas</button>${CFG.url?'<button class="sm sec2" id="bSync">Sincronizar con Google Sheets</button>':''}</div></div>
+ <div class="tw"><table><thead><tr>${HEAD.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(({v,r})=>`<tr data-id="${esc(id(v))}">${r.map((x,i)=>`<td class="${typeof x==='number'?'n':''} ${[8,14,18].includes(i)&&Math.abs(x)>=0.005?'bad':''}">${fmtCell(x,i)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="24">Aún no hay visitas guardadas.</td></tr>`}</tbody></table></div>`;
+ $('#fc').onchange=e=>{filtro.coord=e.target.value;renderList()};
+ $('#fq').oninput=e=>{filtro.q=e.target.value;const p=e.target.selectionStart;renderList();const q=$('#fq');q.focus();q.setSelectionRange(p,p)};
+ document.querySelectorAll('#v-list tbody tr[data-id]').forEach(tr=>tr.onclick=()=>{cur=JSON.parse(JSON.stringify(DB[tr.dataset.id]));show('form');renderForm();window.scrollTo(0,0)});
+ $('#bCopy').onclick=()=>copiar(pend);$('#bXlsx').onclick=()=>xlsx(pend.length?pend:vs);$('#bMark').onclick=()=>{if(confirm('¿Marcar '+pend.length+' visitas como ya pasadas al Excel?')){pend.forEach(v=>{DB[id(v)].exported=true});save();renderList()}};
+ if($('#bSync'))$('#bSync').onclick=()=>sync(vs.filter(v=>!v.synced).map(id));
+}
+const numX=x=>{const s=String(r2(x));return CFG.dec==='coma'?s.replace('.',','):s};
+function tsv(vs){return vs.map(v=>filaCL(v).map(x=>typeof x==='number'?numX(x):String(x).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')}
+async function copiar(vs){
+ if(!vs.length){toast('No hay visitas pendientes');return}
+ const t=tsv(vs);
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+ toast(vs.length+' filas copiadas. En el Excel: clic en la celda A de la primera fila libre → Pegar');
+}
+function xlsx(vs){
+ if(!vs.length){toast('No hay visitas');return}
+ const go=()=>{const aoa=[HEAD,...vs.map(v=>filaCL(v).map((x,i)=>i===0?x:x))];const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=HEAD.map((h,i)=>({wch:[2].includes(i)?34:i===1?30:14}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'CHECK LIST 2026');XLSX.writeFile(wb,'CHECK_LIST_2026_'+hoy()+'.xlsx')};
+ if(window.XLSX)return go();
+ const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=go;s.onerror=()=>toast('Sin internet para generar el .xlsx; usa "Copiar"');document.head.appendChild(s);
+}
+
+/* ===== Sincronización opcional con Google Sheets (Apps Script) ===== */
+function payload(v){const r=filaCL(v);return {fecha:v.fecha,coordinador:v.coord,tienda:v.tienda,H:r[7],J:r[9],K:r[10],L:r[11],N:r[13],P:r[15],R:r[17],T:r[19],U:r[20],V:r[21],W:r[22],X:r[23]}}
+async function sync(ids){
+ if(!CFG.url){toast('Configura la URL en Ajustes');return}
+ let ok=0;
+ for(const i of ids){const v=DB[i];if(!v)continue;
+  try{const res=await fetch(CFG.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:CFG.token,row:payload(v)})});const j=await res.json();if(j.ok){v.synced=true;v.exported=true;ok++}else toast('Error: '+(j.error||'respuesta inválida'))}
+  catch(e){toast('Sin conexión: quedó pendiente de sincronizar');break}
+ }
+ save();if(ok)toast(ok+' visita(s) enviadas a Google Sheets');renderList();
+}
+
+/* ===== Ajustes ===== */
+function renderSet(){
+ $('#v-set').innerHTML=`<div class="card"><h3 style="margin:0 0 6px">Pegar en Excel</h3><label>Separador decimal de tu Excel</label><select id="sdec"><option value="coma" ${CFG.dec==='coma'?'selected':''}>Coma (1234,56) — Excel en español</option><option value="punto" ${CFG.dec==='punto'?'selected':''}>Punto (1234.56)</option></select>
+ <p class="help">Si al pegar los valores salen como texto o fecha, cambia esta opción.</p></div>
+ <div class="card"><h3 style="margin:0 0 6px">Google Sheets (opcional)</h3><p class="help">Si pasas tu Check List a Google Sheets y publicas el script Code.gs, cada visita se escribe sola en la hoja CHECK LIST 2026.</p>
+ <label>URL de la aplicación web (Apps Script)</label><input id="surl" value="${esc(CFG.url)}" placeholder="https://script.google.com/macros/s/.../exec"><label>Clave (token)</label><input id="stok" value="${esc(CFG.token)}"></div>
+ <div class="card"><h3 style="margin:0 0 6px">Respaldo</h3><p class="help">Los datos viven en este teléfono. Haz un respaldo de vez en cuando.</p><div class="row"><button class="sm" id="bExp">Descargar respaldo</button><button class="sm sec2" id="bImp">Restaurar respaldo</button></div><input type="file" id="fImp" accept=".json" class="hide"></div>`;
+ $('#sdec').onchange=e=>{CFG.dec=e.target.value;saveCfg()};
+ $('#surl').oninput=e=>{CFG.url=e.target.value.trim();saveCfg()};$('#stok').oninput=e=>{CFG.token=e.target.value.trim();saveCfg()};
+ $('#bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:'application/json'}));a.download='respaldo_arqueos_'+hoy()+'.json';a.click()};
+ $('#bImp').onclick=()=>$('#fImp').click();
+ $('#fImp').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(confirm('Se unirán '+Object.keys(o).length+' visitas a las que ya tienes. ¿Continuar?')){Object.assign(DB,o);save();toast('Respaldo restaurado')}}catch(x){toast('Archivo inválido')}};
+}
+
+/* ===== Navegación ===== */
+function show(v){['form','list','set'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#bar').classList.toggle('hide',v!=='form');if(v==='list')renderList();if(v==='set')renderSet()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+renderForm();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/**
+ * Recibe cada visita desde la app "Arqueos de Caja 2026" y la escribe en la hoja
+ * CHECK LIST 2026 SOLO en las columnas de captura, sin tocar las fórmulas
+ * (D, E, F, G, I, M, O, Q, S), que se llenan solas con BUSCARV a la hoja BASE.
+ *
+ * Clave de coincidencia: FECHA (col A) + TIENDA (col C).
+ *  - Si ya existe esa tienda en esa fecha, actualiza la fila.
+ *  - Si no existe, usa la primera fila libre desde la fila 5.
+ */
+const HOJA = 'CHECK LIST 2026';
+const FILA_INICIAL = 5;
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const p = JSON.parse(e.postData.contents);
+    const token = PropertiesService.getScriptProperties().getProperty('TOKEN');
+    if (token && p.token !== token) return salida({ ok: false, error: 'Clave incorrecta' });
+
+    const ss = SpreadsheetApp.getActive();
+    const sh = ss.getSheetByName(HOJA);
+    if (!sh) return salida({ ok: false, error: 'No existe la hoja ' + HOJA });
+
+    const r = p.row;
+    const partes = r.fecha.split('-').map(Number);
+    const fecha = new Date(partes[0], partes[1] - 1, partes[2]);
+    const tz = ss.getSpreadsheetTimeZone();
+
+    const ultima = Math.max(sh.getLastRow(), FILA_INICIAL);
+    const datos = sh.getRange(FILA_INICIAL, 1, ultima - FILA_INICIAL + 1, 3).getValues();
+    let fila = -1, libre = -1;
+    for (let i = 0; i < datos.length; i++) {
+      const a = datos[i][0], c = String(datos[i][2]).trim();
+      const mismaFecha = a instanceof Date &&
+        Utilities.formatDate(a, tz, 'yyyy-MM-dd') === r.fecha;
+      if (mismaFecha && c === r.tienda) { fila = FILA_INICIAL + i; break; }
+      if (libre === -1 && c === '' && (a === '' || a === null)) libre = FILA_INICIAL + i;
+    }
+    if (fila === -1) fila = libre !== -1 ? libre : ultima + 1;
+
+    // Solo columnas de captura (las demás son fórmulas)
+    const celdas = {
+      A: fecha, B: r.coordinador, C: r.tienda,
+      H: r.H, J: r.J, K: r.K, L: r.L,
+      N: r.N, P: r.P, R: r.R, T: r.T,
+      U: r.U, V: r.V, W: r.W, X: r.X
+    };
+    Object.keys(celdas).forEach(col => sh.getRange(col + fila).setValue(celdas[col]));
+    SpreadsheetApp.flush();
+    return salida({ ok: true, fila: fila });
+  } catch (err) {
+    return salida({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet() { return salida({ ok: true, mensaje: 'Servicio de arqueos activo' }); }
+
+function salida(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Ejecútala una vez desde el editor para definir tu clave (cámbiala por la tuya). */
+function definirClave() {
+  PropertiesService.getScriptProperties().setProperty('TOKEN', 'CAMBIA_ESTA_CLAVE');
+}
